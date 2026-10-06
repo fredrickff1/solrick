@@ -2,206 +2,85 @@
 <html lang="nb">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#304d3c">
-    <meta name="description" content="Solveig og Fredrick skal gifte seg i 2027. Velkommen til vår bryllupsside!">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#EBF2EB">
+    <meta name="description" content="Solveig og Fredrick skal gifte seg i 2027. Her finner du program, praktisk informasjon og RSVP.">
     <title>Solveig &amp; Fredrick · Bryllup 2027</title>
-    <style>
-        :root { color-scheme: light; --forest: #304d3c; --cream: #f7f6ee; --sage: #dde4d5; --muted: #60705f; }
-        * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-        body { margin: 0; padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); background: var(--cream); color: var(--forest); font-family: Georgia, "Times New Roman", serif; overflow-wrap: anywhere; }
-        a { color: inherit; text-underline-offset: 5px; }
-        a:focus-visible { outline: 2px solid var(--forest); outline-offset: 6px; }
-        .navigation { max-width: 1280px; margin: auto; padding: calc(16px + env(safe-area-inset-top, 0px)) clamp(16px, 6vw, 72px) 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; }
-        .navigation a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 8px 0; }
-        .monogram { font-size: 25px; text-decoration: none; font-style: italic; }
-        .navigation > a:last-child { font: .75rem/1.5 Arial, sans-serif; letter-spacing: .15em; text-transform: uppercase; }
-        .hero { position: relative; display: grid; place-items: center; padding: clamp(16px, 4vw, 40px) 16px clamp(40px, 6vw, 72px); text-align: center; isolation: isolate; }
-        .hero-content { width: min(100%, 42rem); min-width: 0; }
-        .nameplate { position: relative; isolation: isolate; display: grid; place-items: center; width: min(100%, 32rem); aspect-ratio: 1; margin: 8px auto; padding: 14%; }
-        .sunflower { position: absolute; z-index: -2; width: 100%; aspect-ratio: 1; top: 50%; left: 50%; transform: translate(-50%, -50%); overflow: hidden; pointer-events: none; }
-        .petal { position: absolute; inset: 0; transform: rotate(var(--angle)); }
-        .petal::before { content: ""; position: absolute; width: 22%; height: 43%; left: 39%; top: 0; border-radius: 50% 50% 45% 45% / 75% 75% 25% 25%; background: linear-gradient(to bottom, #f5dc80, #dfb846); border: 1px solid #c9a34440; }
-        .petal:nth-child(even)::before { background: linear-gradient(to bottom, #f9e6a2, #e9c358); }
-        .sunflower::after { content: ""; position: absolute; inset: 16%; border-radius: 50%; background: radial-gradient(ellipse, #faf5de 45%, #f1e5bd 78%, #c3a66b 100%); border: 2px solid #bba16e; box-shadow: 0 0 0 7px #c9ab6a33; }
-        .eyebrow { font: .75rem/1.7 Arial, sans-serif; letter-spacing: .2em; text-transform: uppercase; }
-        h1 { min-width: 0; max-width: 100%; margin: 0; font-family: "Comic Sans MS", "Comic Sans", cursive; font-size: clamp(2rem, 10vw, 4.5rem); font-weight: 400; line-height: 1.15; letter-spacing: -.045em; }
-        h1 span { display: block; }
-        h1 .ampersand { font-family: Georgia, serif; font-style: italic; font-size: .6em; margin: 8px 0; color: #6b8062; }
-        .intro { font-size: clamp(1rem, 2.5vw, 1.1875rem); line-height: 1.7; margin: 24px 0 14px; }
-        .year { display: flex; align-items: center; justify-content: center; gap: 18px; font-size: 23px; letter-spacing: .18em; }
-        .year::before, .year::after { content: ""; width: 38px; height: 1px; background: #8b9b80; }
-        .hero-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; max-width: 100%; margin-top: 20px; padding: 12px 8px; font: .75rem/1.6 Arial, sans-serif; letter-spacing: .13em; text-transform: uppercase; }
-        .celebrate { display: block; min-height: 48px; max-width: 100%; margin: 12px auto 0; padding: 12px 24px; border: 1px solid var(--forest); border-radius: 30px; background: var(--forest); color: var(--cream); font: 1rem/1.5 Georgia, serif; cursor: pointer; touch-action: manipulation; }
-        .celebrate:hover { background: #45634b; }
-        .celebrate[hidden] { display: none; }
-        .celebrate:focus-visible { outline: 2px solid var(--forest); outline-offset: 5px; }
-        .fireworks { position: fixed; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; }
-        .burst { position: absolute; width: 0; height: 0; }
-        .spark { position: absolute; width: 22px; height: 5px; border-radius: 50%; background: var(--spark-color); box-shadow: 0 0 6px var(--spark-color); animation: explode 2200ms cubic-bezier(.15,.6,.35,1) both; animation-delay: var(--delay); }
-        .rocket { position: absolute; width: 5px; height: var(--trail); border-radius: 50%; background: linear-gradient(#ac6a12, #efbd42, transparent); animation: launch 700ms ease-in both; animation-delay: var(--launch-delay); }
-        .blast-ring { position: absolute; width: var(--ring-size); height: var(--ring-size); border: 3px solid #d69a22; border-radius: 50%; animation: shockwave 1000ms ease-out both; animation-delay: var(--delay); }
-        @keyframes launch {
-            0% { opacity: 0; transform: translate(-50%, var(--rise)) scaleY(.3); }
-            20% { opacity: 1; }
-            90% { opacity: 1; }
-            100% { opacity: 0; transform: translate(-50%, 0) scaleY(1); }
-        }
-        @keyframes shockwave {
-            from { opacity: .85; transform: translate(-50%, -50%) scale(.1); }
-            to { opacity: 0; transform: translate(-50%, -50%) scale(3); }
-        }
-        @keyframes explode {
-            0% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--angle)) scale(.2); }
-            5% { opacity: 1; }
-            65% { opacity: 1; }
-            100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--angle)) scale(.5); }
-        }
-        .foliage { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-        .branch { position: absolute; width: 150px; height: 370px; border-left: 3px solid #708766; border-radius: 50%; opacity: .8; }
-        .branch-left { left: calc(50% - 365px); bottom: 40px; transform: rotate(-28deg); }
-        .branch-right { right: calc(50% - 360px); top: 55px; transform: rotate(150deg) scale(.85); }
-        .leaf { position: absolute; width: 85px; height: 35px; background: #879c77; border-radius: 0 90% 0 90%; transform-origin: left center; left: 0; }
-        .leaf:nth-child(1) { top: 45px; transform: rotate(-45deg); }
-        .leaf:nth-child(2) { top: 100px; transform: rotate(195deg); background: #a6b496; }
-        .leaf:nth-child(3) { top: 150px; transform: rotate(-30deg); width: 100px; }
-        .leaf:nth-child(4) { top: 215px; transform: rotate(195deg); background: #a6b496; }
-        .leaf:nth-child(5) { top: 265px; transform: rotate(-20deg); }
-        .welcome { max-width: 690px; margin: auto; padding: clamp(32px, 6vw, 65px) clamp(20px, 5vw, 28px) clamp(40px, 7vw, 80px); text-align: center; scroll-margin-top: 16px; }
-        .small-flower { font-size: 32px; color: #7b8e6a; }
-        h2 { font-size: clamp(1.75rem, 4vw, 2.625rem); font-weight: 400; line-height: 1.2; margin: 20px 0; }
-        .welcome p { color: var(--muted); font-size: 1.125rem; line-height: 1.85; }
-        .details { margin: 0 clamp(16px, 4vw, 24px) clamp(36px, 6vw, 60px); padding: clamp(32px, 5vw, 48px) clamp(20px, 4vw, 24px); background: #e9eddf; text-align: center; border-top: 1px solid #cad3bd; border-bottom: 1px solid #cad3bd; }
-        .details h2 { font-size: clamp(1.5rem, 4vw, 1.8125rem); }
-        .details p:last-child { max-width: 470px; margin: 0 auto; color: var(--muted); line-height: 1.8; font-size: 1.0625rem; }
-        footer { padding: 0 24px 35px; text-align: center; }
-        footer .signature { font-style: italic; font-size: 1.375rem; line-height: 1.5; margin-bottom: 12px; }
-        footer .eyebrow { font-size: .75rem; color: var(--muted); }
-        @media (min-width: 1000px) { .details { max-width: 1000px; margin-left: auto; margin-right: auto; } }
-        @media (max-width: 600px) {
-            .branch-left { left: -55px; bottom: 0; transform: rotate(-20deg) scale(.65); }
-            .branch-right { right: -65px; top: 25px; transform: rotate(155deg) scale(.6); }
-            .spark { width: 16px; height: 4px; box-shadow: none; }
-        }
-        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-    </style>
+    <link rel="stylesheet" href="./css/styles.css">
+    <script src="./js/main.js" defer></script>
 </head>
 <body>
-    <div class="fireworks" aria-hidden="true"></div>
-    <header class="navigation">
-        <a class="monogram" href="#" aria-label="Solveig og Fredrick, hjem">S &amp; F</a>
-        <a href="#informasjon">Om bryllupet</a>
+    <a class="skip-link" href="#hovedinnhold">Hopp til innhold</a>
+
+    <header class="site-header">
+        <a class="site-name" href="#home" aria-label="Solveig og Fredrick, forside">S &amp; F</a>
+        <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Åpne meny" hidden>
+            <span class="menu-toggle-line" aria-hidden="true"></span>
+            <span class="menu-toggle-line" aria-hidden="true"></span>
+            <span class="menu-toggle-line" aria-hidden="true"></span>
+        </button>
+        <nav class="site-navigation" id="site-navigation" aria-label="Hovedmeny">
+            <ul class="nav-links">
+                <li><a href="#about">Om oss</a></li>
+                <li><a href="#timeline">Dagen</a></li>
+                <li><a href="#practical">Praktisk</a></li>
+                <li><a href="#rsvp">RSVP</a></li>
+            </ul>
+        </nav>
     </header>
-    <main>
-        <section class="hero" aria-labelledby="names">
-            <div class="foliage" aria-hidden="true">
-                <div class="branch branch-left"><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i></div>
-                <div class="branch branch-right"><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i></div>
+
+    <main id="hovedinnhold" tabindex="-1">
+        <section class="hero" id="home" aria-labelledby="hero-title" tabindex="-1">
+            <p class="hero-kicker">Vi skal gifte oss</p>
+
+            <figure class="hero-artwork">
+                <img
+                    class="couple-illustration"
+                    src="./assets/images/couple-doodle.png"
+                    alt="Håndtegnet illustrasjon av Solveig og Fredrick som brudepar"
+                    width="1098"
+                    height="1433"
+                    decoding="async"
+                    fetchpriority="high"
+                >
+            </figure>
+
+            <div class="hero-copy">
+                <h1 id="hero-title">Solveig <span aria-hidden="true">&amp;</span><span class="visually-hidden">og</span> Fredrick</h1>
+                <p class="wedding-date">2027</p>
+                <p class="hero-subtitle">Et nytt kapittel. Sammen med dere.</p>
             </div>
-            <div class="hero-content">
-                <p class="eyebrow">Vi skal gifte oss!</p>
-                <div class="nameplate">
-                    <div class="sunflower" aria-hidden="true">
-                        <i class="petal" style="--angle: 0deg"></i>
-                        <i class="petal" style="--angle: 22.5deg"></i>
-                        <i class="petal" style="--angle: 45deg"></i>
-                        <i class="petal" style="--angle: 67.5deg"></i>
-                        <i class="petal" style="--angle: 90deg"></i>
-                        <i class="petal" style="--angle: 112.5deg"></i>
-                        <i class="petal" style="--angle: 135deg"></i>
-                        <i class="petal" style="--angle: 157.5deg"></i>
-                        <i class="petal" style="--angle: 180deg"></i>
-                        <i class="petal" style="--angle: 202.5deg"></i>
-                        <i class="petal" style="--angle: 225deg"></i>
-                        <i class="petal" style="--angle: 247.5deg"></i>
-                        <i class="petal" style="--angle: 270deg"></i>
-                        <i class="petal" style="--angle: 292.5deg"></i>
-                        <i class="petal" style="--angle: 315deg"></i>
-                        <i class="petal" style="--angle: 337.5deg"></i>
-                    </div>
-                    <h1 id="names"><span>Solveig</span><span class="ampersand">&amp;</span><span>Fredrick</span></h1>
-                </div>
-                <p class="intro">Et nytt kapittel. Sammen med dere.</p>
-                <div class="year">2027</div>
-                <a class="hero-link" href="#informasjon">Les mer om dagen &darr;</a>
-                <button class="celebrate" type="button" hidden>La oss feire! ✨</button>
-            </div>
+
+            <a class="hero-button" href="#timeline">Les mer om dagen</a>
         </section>
-        <section class="welcome" id="informasjon" aria-labelledby="welcome-title">
-            <div class="small-flower" aria-hidden="true">✳</div>
+
+        <section class="content-section about" id="about" aria-labelledby="about-title" tabindex="-1">
             <p class="eyebrow">Kjærlighet skal feires</p>
-            <h2 id="welcome-title">Vår dag, med våre favorittfolk.</h2>
+            <h2 id="about-title">Vår dag, med våre favorittfolk.</h2>
             <p>Vi gleder oss til å samle menneskene vi er glade i, og feire starten på resten av livet sammen. Det blir en dag fylt med kjærlighet, latter og gode minner.</p>
         </section>
-        <section class="details" aria-labelledby="details-title">
-            <p class="eyebrow">Bryllup 2027</p>
-            <h2 id="details-title">Mer informasjon kommer</h2>
-            <p>Dato, sted og praktiske detaljer deler vi her etter hvert. Vi gleder oss til å feire sammen med dere!</p>
+
+        <section class="content-section" id="timeline" aria-labelledby="timeline-title" tabindex="-1">
+            <p class="eyebrow">Bryllupsdagen</p>
+            <h2 id="timeline-title">Program</h2>
+            <p>Program og tidspunkter for bryllupsdagen kommer her.</p>
+        </section>
+
+        <section class="content-section" id="practical" aria-labelledby="practical-title" tabindex="-1">
+            <p class="eyebrow">Greit å vite</p>
+            <h2 id="practical-title">Praktisk informasjon</h2>
+            <p>Dato, sted og informasjon om reise og overnatting kommer her.</p>
+        </section>
+
+        <section class="content-section" id="rsvp" aria-labelledby="rsvp-title" tabindex="-1">
+            <p class="eyebrow">Kommer du?</p>
+            <h2 id="rsvp-title">RSVP</h2>
+            <p>Her vil dere kunne svare på invitasjonen. Informasjon om påmelding og svarfrist kommer senere.</p>
         </section>
     </main>
-    <footer>
-        <p class="signature">Med kjærlighet, Solveig &amp; Fredrick</p>
-        <p class="eyebrow">Sammen er et fint sted å være · 2027</p>
+
+    <footer class="site-footer">
+        <p>Med kjærlighet, Solveig &amp; Fredrick · 2027</p>
     </footer>
-    <script>
-        const celebrate = document.querySelector('.celebrate');
-        const fireworks = document.querySelector('.fireworks');
-        const colors = ['#b66a10', '#d99416', '#456b3b', '#da7936'];
-        let cleanup;
-
-        function clearFireworks() {
-            clearTimeout(cleanup);
-            fireworks.replaceChildren();
-        }
-
-        celebrate.hidden = false;
-        celebrate.addEventListener('click', () => {
-            clearFireworks();
-            const particles = document.createDocumentFragment();
-            const width = fireworks.clientWidth;
-            const height = fireworks.clientHeight;
-            const radius = Math.max(0, Math.min(220, width * .28, height * .23, (width - 48) / 2, (height - 80) / 2));
-            const sparkCount = width < 600 || height < 500 ? 28 : 48;
-            const margin = radius + 24;
-
-            for (const [index, [x, y]] of [[.15, .18], [.85, .32], [.25, .72], [.8, .8], [.5, .1]].entries()) {
-                const burst = document.createElement('div');
-                burst.className = 'burst';
-                const top = margin + y * Math.max(0, height - 2 * margin - 25);
-                burst.style.left = `${margin + x * Math.max(0, width - 2 * margin)}px`;
-                burst.style.top = `${top}px`;
-                burst.style.setProperty('--ring-size', `${radius * .6}px`);
-                burst.style.setProperty('--trail', `${Math.min(65, height * .1)}px`);
-                burst.style.setProperty('--rise', `${Math.min(350, height - top)}px`);
-                burst.style.setProperty('--launch-delay', `${index * 450}ms`);
-                burst.style.setProperty('--delay', `${index * 450 + 700}ms`);
-                for (const className of ['rocket', 'blast-ring']) {
-                    const effect = document.createElement('span');
-                    effect.className = className;
-                    burst.append(effect);
-                }
-                for (let i = 0; i < sparkCount; i++) {
-                    const spark = document.createElement('span');
-                    const angle = (i / sparkCount) * Math.PI * 2;
-                    const distance = radius * (.55 + Math.random() * .45);
-                    spark.className = 'spark';
-                    spark.style.setProperty('--angle', `${angle}rad`);
-                    spark.style.setProperty('--dx', `${Math.cos(angle) * distance}px`);
-                    spark.style.setProperty('--dy', `${Math.sin(angle) * distance + 25}px`);
-                    spark.style.setProperty('--spark-color', colors[i % colors.length]);
-                    burst.append(spark);
-                }
-                particles.append(burst);
-            }
-
-            fireworks.append(particles);
-            cleanup = setTimeout(clearFireworks, 5000);
-        });
-        window.addEventListener('resize', clearFireworks);
-        document.addEventListener('visibilitychange', () => {
-            if (document.hidden) clearFireworks();
-        });
-    </script>
 </body>
 </html>
