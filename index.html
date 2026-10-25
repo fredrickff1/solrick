@@ -1,86 +1,225 @@
 <!DOCTYPE html>
-<html lang="nb">
+<html lang="nb" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#EBF2EB">
-    <meta name="description" content="Solveig og Fredrick skal gifte seg i 2027. Her finner du program, praktisk informasjon og RSVP.">
-    <title>Solveig &amp; Fredrick · Bryllup 2027</title>
+    <meta name="description" data-i18n-content="meta.description">
+    <title data-i18n="meta.title"></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./css/styles.css">
+    <script src="./js/i18n.js" defer></script>
     <script src="./js/main.js" defer></script>
 </head>
 <body>
-    <a class="skip-link" href="#hovedinnhold">Hopp til innhold</a>
+    <a class="skip-link" href="#hovedinnhold" data-i18n="skip"></a>
 
     <header class="site-header">
-        <a class="site-name" href="#home" aria-label="Solveig og Fredrick, forside">S &amp; F</a>
-        <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Åpne meny" hidden>
+        <button class="site-name" type="button" data-i18n-aria-label="monogram.showDisco">
+            <span class="monogram-s" aria-hidden="true" data-i18n="monogram.s"></span>
+            <span class="monogram-ampersand" aria-hidden="true" data-i18n="monogram.ampersand"></span>
+            <span class="monogram-f" aria-hidden="true" data-i18n="monogram.f"></span>
+        </button>
+        <div class="disco-stage" aria-hidden="true" hidden>
+            <div class="disco-drop">
+                <span class="disco-cord"></span>
+                <span class="disco-beam disco-beam--one"></span>
+                <span class="disco-beam disco-beam--two"></span>
+                <span class="disco-beam disco-beam--three"></span>
+                <span class="disco-globe">
+                    <span class="disco-rotor">
+                        <img class="disco-face disco-face--front" src="./assets/icons/disco-ball-face.svg" alt="" width="100" height="100">
+                        <img class="disco-face disco-face--back" src="./assets/icons/disco-ball-face.svg" alt="" width="100" height="100">
+                    </span>
+                </span>
+            </div>
+        </div>
+        <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" data-i18n-aria-label="menu.open" hidden>
             <span class="menu-toggle-line" aria-hidden="true"></span>
             <span class="menu-toggle-line" aria-hidden="true"></span>
             <span class="menu-toggle-line" aria-hidden="true"></span>
         </button>
-        <nav class="site-navigation" id="site-navigation" aria-label="Hovedmeny">
+        <nav class="site-navigation" id="site-navigation" data-i18n-aria-label="nav.label">
             <ul class="nav-links">
-                <li><a href="#about">Om oss</a></li>
-                <li><a href="#timeline">Dagen</a></li>
-                <li><a href="#practical">Praktisk</a></li>
-                <li><a href="#rsvp">RSVP</a></li>
+                <li><a href="#about" data-i18n="nav.about"></a></li>
+                <li><a href="#timeline" data-i18n="nav.program"></a></li>
+                <li><a href="#practical" data-i18n="nav.practical"></a></li>
+                <li><a href="#rsvp" data-i18n="nav.rsvp"></a></li>
+                <li class="language-switcher">
+                    <div class="language-controls" role="group" data-i18n-aria-label="language.label">
+                        <button type="button" data-language="nb" aria-pressed="true" lang="nb" data-i18n="language.norwegian"></button>
+                        <span aria-hidden="true">/</span>
+                        <button type="button" data-language="ar" aria-pressed="false" lang="ar" data-i18n="language.arabic"></button>
+                    </div>
+                </li>
             </ul>
         </nav>
     </header>
 
     <main id="hovedinnhold" tabindex="-1">
         <section class="hero" id="home" aria-labelledby="hero-title" tabindex="-1">
-            <p class="hero-kicker">Vi skal gifte oss</p>
+            <p class="hero-kicker" data-i18n="hero.kicker"></p>
 
             <figure class="hero-artwork">
                 <img
                     class="couple-illustration"
-                    src="./assets/images/couple-doodle.png"
-                    alt="Håndtegnet illustrasjon av Solveig og Fredrick som brudepar"
-                    width="1098"
-                    height="1433"
+                    src="./assets/images/couple-doodle-v2.png"
+                    data-i18n-alt="hero.imageAlt"
+                    width="1097"
+                    height="1434"
                     decoding="async"
                     fetchpriority="high"
                 >
             </figure>
 
             <div class="hero-copy">
-                <h1 id="hero-title">Solveig <span aria-hidden="true">&amp;</span><span class="visually-hidden">og</span> Fredrick</h1>
-                <p class="wedding-date">2027</p>
-                <p class="hero-subtitle">Et nytt kapittel. Sammen med dere.</p>
+                <h1 id="hero-title"><span data-i18n="hero.nameFirst"></span> <span aria-hidden="true" data-i18n="hero.ampersand"></span><span class="visually-hidden" data-i18n="hero.and"></span> <span data-i18n="hero.nameSecond"></span></h1>
+                <time class="wedding-date" datetime="2027-08-14" data-i18n="hero.date"></time>
             </div>
 
-            <a class="hero-button" href="#timeline">Les mer om dagen</a>
+            <div class="hero-actions">
+                <button class="hero-button celebrate-button" type="button" data-i18n-aria-label="hero.celebrateAria" data-i18n-title="hero.celebrateTitle">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                        <path d="m12 2 1.6 6.4L19 5l-3.4 5.4L22 12l-6.4 1.6L19 19l-5.4-3.4L12 22l-1.6-6.4L5 19l3.4-5.4L2 12l6.4-1.6L5 5l5.4 3.4Z" />
+                    </svg>
+                    <span data-i18n="hero.celebrate"></span>
+                </button>
+                <a class="scroll-cue" href="#about" data-i18n-aria-label="hero.scrollAria">
+                    <svg width="36" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 4 C19 12 21 22 20 32 M10 23 C13 27 17 31 20 33 C24 29 28 26 31 22" />
+                    </svg>
+                </a>
+            </div>
         </section>
 
         <section class="content-section about" id="about" aria-labelledby="about-title" tabindex="-1">
-            <p class="eyebrow">Kjærlighet skal feires</p>
-            <h2 id="about-title">Vår dag, med våre favorittfolk.</h2>
-            <p>Vi gleder oss til å samle menneskene vi er glade i, og feire starten på resten av livet sammen. Det blir en dag fylt med kjærlighet, latter og gode minner.</p>
+            <p class="eyebrow" data-i18n="about.eyebrow"></p>
+            <h2 id="about-title" data-i18n="about.title"></h2>
+            <p data-i18n="about.body"></p>
         </section>
 
-        <section class="content-section" id="timeline" aria-labelledby="timeline-title" tabindex="-1">
-            <p class="eyebrow">Bryllupsdagen</p>
-            <h2 id="timeline-title">Program</h2>
-            <p>Program og tidspunkter for bryllupsdagen kommer her.</p>
+        <section class="content-section program-section" id="timeline" aria-labelledby="timeline-title" tabindex="-1">
+            <p class="eyebrow" data-i18n="program.eyebrow"></p>
+            <h2 id="timeline-title" data-i18n="program.title"></h2>
+            <p class="program-intro" data-i18n="program.intro"></p>
+
+            <div class="program-journey">
+                <img class="program-path" src="./assets/journey-path.svg" alt="" aria-hidden="true" width="100" height="1600">
+                <ol class="program-stops">
+                    <li class="program-stop program-stop--left">
+                        <div class="program-illustration"><img src="./assets/icons/church.svg" alt="" width="120" height="120" loading="lazy"></div>
+                        <div class="program-copy">
+                            <span class="program-time" data-i18n="program.0.time"></span>
+                            <h3 data-i18n="program.0.title"></h3>
+                            <p data-i18n="program.0.body"></p>
+                        </div>
+                    </li>
+                    <li class="program-stop program-stop--right">
+                        <div class="program-illustration"><img src="./assets/icons/boat-out.svg" alt="" width="120" height="120" loading="lazy"></div>
+                        <div class="program-copy">
+                            <span class="program-time" data-i18n="program.1.time"></span>
+                            <h3 data-i18n="program.1.title"></h3>
+                            <p data-i18n="program.1.body"></p>
+                        </div>
+                    </li>
+                    <li class="program-stop program-stop--left">
+                        <div class="program-illustration"><img src="./assets/icons/venue.svg" alt="" width="120" height="120" loading="lazy"></div>
+                        <div class="program-copy">
+                            <span class="program-time" data-i18n="program.2.time"></span>
+                            <h3 data-i18n="program.2.title"></h3>
+                            <p data-i18n="program.2.body"></p>
+                        </div>
+                    </li>
+                    <li class="program-stop program-stop--right">
+                        <div class="program-illustration"><img src="./assets/icons/dinner.svg" alt="" width="120" height="120" loading="lazy"></div>
+                        <div class="program-copy">
+                            <span class="program-time" data-i18n="program.3.time"></span>
+                            <h3 data-i18n="program.3.title"></h3>
+                            <p data-i18n="program.3.body"></p>
+                        </div>
+                    </li>
+                    <li class="program-stop program-stop--left">
+                        <div class="program-illustration"><img src="./assets/icons/party.svg" alt="" width="120" height="120" loading="lazy"></div>
+                        <div class="program-copy">
+                            <span class="program-time" data-i18n="program.4.time"></span>
+                            <h3 data-i18n="program.4.title"></h3>
+                            <p data-i18n="program.4.body"></p>
+                        </div>
+                    </li>
+                    <li class="program-stop program-stop--right">
+                        <div class="program-illustration"><img src="./assets/icons/boat-back.svg" alt="" width="120" height="120" loading="lazy"></div>
+                        <div class="program-copy">
+                            <span class="program-time" data-i18n="program.5.time"></span>
+                            <h3 data-i18n="program.5.title"></h3>
+                            <p data-i18n="program.5.body"></p>
+                        </div>
+                    </li>
+                    <li class="program-stop program-stop--left">
+                        <div class="program-illustration"><img src="./assets/icons/forest-rave.svg" alt="" width="120" height="120" loading="lazy"></div>
+                        <div class="program-copy">
+                            <span class="program-time" data-i18n="program.6.time"></span>
+                            <h3 data-i18n="program.6.title"></h3>
+                            <p data-i18n="program.6.body"></p>
+                        </div>
+                    </li>
+                    <li class="program-stop program-stop--right">
+                        <div class="program-illustration"><img src="./assets/icons/sleep.svg" alt="" width="120" height="120" loading="lazy"></div>
+                        <div class="program-copy">
+                            <span class="program-time" data-i18n="program.7.time"></span>
+                            <h3 data-i18n="program.7.title"></h3>
+                            <p data-i18n="program.7.body"></p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
         </section>
 
-        <section class="content-section" id="practical" aria-labelledby="practical-title" tabindex="-1">
-            <p class="eyebrow">Greit å vite</p>
-            <h2 id="practical-title">Praktisk informasjon</h2>
-            <p>Dato, sted og informasjon om reise og overnatting kommer her.</p>
+        <section class="content-section practical-section" id="practical" aria-labelledby="practical-title" tabindex="-1">
+            <p class="eyebrow" data-i18n="practical.eyebrow"></p>
+            <h2 id="practical-title" data-i18n="practical.title"></h2>
+            <ul class="practical-cards">
+                <li class="practical-card">
+                    <img class="practical-card-icon" src="./assets/icons/church.svg" alt="" width="120" height="120" loading="lazy">
+                    <h3 data-i18n="practical.0.title"></h3>
+                    <p data-i18n="practical.0.body"></p>
+                </li>
+                <li class="practical-card">
+                    <img class="practical-card-icon" src="./assets/icons/boat-out.svg" alt="" width="120" height="120" loading="lazy">
+                    <h3 data-i18n="practical.1.title"></h3>
+                    <p data-i18n="practical.1.body"></p>
+                </li>
+                <li class="practical-card">
+                    <img class="practical-card-icon" src="./assets/icons/dress.svg" alt="" width="120" height="120" loading="lazy">
+                    <h3 data-i18n="practical.2.title"></h3>
+                    <p data-i18n="practical.2.body"></p>
+                </li>
+                <li class="practical-card">
+                    <img class="practical-card-icon" src="./assets/icons/gift.svg" alt="" width="120" height="120" loading="lazy">
+                    <h3 data-i18n="practical.3.title"></h3>
+                    <p data-i18n="practical.3.body"></p>
+                </li>
+                <li class="practical-card">
+                    <img class="practical-card-icon" src="./assets/icons/allergies.svg" alt="" width="120" height="120" loading="lazy">
+                    <h3 data-i18n="practical.4.title"></h3>
+                    <p data-i18n="practical.4.body"></p>
+                </li>
+            </ul>
         </section>
 
         <section class="content-section" id="rsvp" aria-labelledby="rsvp-title" tabindex="-1">
-            <p class="eyebrow">Kommer du?</p>
-            <h2 id="rsvp-title">RSVP</h2>
-            <p>Her vil dere kunne svare på invitasjonen. Informasjon om påmelding og svarfrist kommer senere.</p>
+
+            <h2 id="rsvp-title" data-i18n="rsvp.title"></h2>
+            <p data-i18n="rsvp.body"></p>
         </section>
     </main>
 
+    <div class="fireworks-layer" aria-hidden="true"></div>
+    <p class="celebration-message" role="status" aria-live="polite" aria-atomic="true"></p>
+
     <footer class="site-footer">
-        <p>Med kjærlighet, Solveig &amp; Fredrick · 2027</p>
+        <p data-i18n="footer"></p>
     </footer>
 </body>
 </html>
