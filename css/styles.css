@@ -447,7 +447,7 @@ html[dir="rtl"] .program-copy {
 
 .hero {
     display: grid;
-    grid-template-rows: repeat(4, auto);
+    grid-template-rows: repeat(3, auto);
     justify-items: center;
     align-content: center;
     gap: clamp(0.2rem, 0.8svh, 0.55rem);
@@ -460,7 +460,6 @@ html[dir="rtl"] .program-copy {
     scroll-margin-top: 1rem;
 }
 
-.hero-kicker,
 .eyebrow {
     margin: 0;
     font-size: clamp(0.75rem, 2.6vw, 0.9rem);
@@ -504,6 +503,10 @@ h1 {
     font-weight: 400;
     line-height: 0.95;
     letter-spacing: -0.045em;
+}
+
+#hero-title > [aria-hidden="true"] {
+    margin-inline: 0.14em;
 }
 
 .wedding-date {
@@ -866,8 +869,17 @@ h1 {
     line-height: 1.55;
 }
 
+.practical-card p + p {
+    margin-top: 0.85rem;
+}
+
 .about {
+    padding-top: clamp(2rem, 4vw, 3rem);
     text-align: center;
+}
+
+.about h2 {
+    margin-top: 0;
 }
 
 .about > p:last-child {
