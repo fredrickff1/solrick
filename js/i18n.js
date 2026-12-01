@@ -47,7 +47,7 @@ const norwegian = Object.freeze({
     'program.3.body': 'Husk å spare plass til dessert.',
     'program.4.time': 'kl. Når mett',
     'program.4.title': 'Fest',
-    'program.4.body': 'Musikk',
+    'program.4.body': 'Bare vent og se;)',
     'program.5.time': 'kl. ?',
     'program.5.title': 'Båttur tilbake',
     'program.5.body': 'for de gamle, ungdommen blir igjen',
